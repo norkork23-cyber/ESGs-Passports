@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ESG Passport 2027 | RPE Group</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-light: #134074;
+      --green: #1e7e48;
+      --green-bright: #22c55e;
+      --light-green: #e8f5e9;
+      --gold: #eab308;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: white;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.18);
+      position: relative;
+    }
+    .header .brand { font-size: 11px; letter-spacing: 1.5px; color: #93c5fd; font-weight: 600; }
+    .header h1 { font-size: 22px; margin: 4px 0; color: #fde047; letter-spacing: 0.5px; }
+    .header p { font-size: 11px; opacity: 0.9; }
+    .mode-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10px;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.15);
+      color: #e2e8f0;
+    }
+
+    /* Container */
+    .container { max-width: 480px; margin: 0 auto; padding: 0 14px; }
+
+    /* Cards */
+    .card {
+      background: white;
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid var(--light-green);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Auth Tabs */
+    .auth-tabs { display: flex; background: #f1f5f9; border-radius: 10px; padding: 4px; margin-bottom: 14px; }
+    .auth-tab {
+      flex: 1; text-align: center; padding: 8px; font-size: 13px; font-weight: 600;
+      border-radius: 8px; cursor: pointer; color: var(--muted); border: none; background: none;
+    }
+    .auth-tab.active { background: white; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    label { display: block; font-size: 12px; font-weight: 500; color: #334155; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; margin-bottom: 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px;
+      background: #fff; color: var(--text); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--navy-light); }
+
+    .btn {
+      display: block; width: 100%; padding: 12px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; text-align: center; text-decoration: none;
+      border: none; cursor: pointer; min-height: 44px; transition: opacity 0.2s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-navy { background: var(--navy); color: white; }
+    .btn-outline { background: #f8fafc; color: var(--navy); border: 1.5px solid #cbd5e1; margin-top: 8px; font-size: 12px; }
+
+    /* Passport Holder */
+    .holder-grid { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; }
+    .avatar {
+      width: 74px; height: 88px; background: var(--light-green); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+      border: 2px solid var(--green);
+    }
+    .info-row { font-size: 12px; margin-bottom: 4px; }
+    .info-label { color: var(--muted); font-size: 11px; }
+    .info-val { font-weight: 600; color: #0f172a; }
+    .company-badges span {
+      display: inline-block; padding: 2px 8px; border-radius: 5px;
+      font-size: 10px; font-weight: 600; margin-right: 4px; border: 1px solid #cbd5e1; color: var(--muted);
+    }
+    .company-badges span.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+    /* Progress Bar */
+    .points-box { background: #f8fafc; padding: 12px; border-radius: 12px; margin-top: 12px; border: 1px dashed #cbd5e1; }
+    .points-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-bright), var(--green)); width: 0%; transition: width 0.5s ease; }
+
+    /* 12 Monthly Stamps */
+    .stamps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .stamp-item {
+      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 4px;
+      text-align: center; cursor: pointer; background: #fafafa; transition: transform 0.15s;
+    }
+    .stamp-item:active { transform: scale(0.97); }
+    .stamp-item.unlocked { border-color: var(--green); background: var(--light-green); }
+    .stamp-month {
+      font-size: 10px; font-weight: 700; color: white; background: #94a3b8;
+      padding: 2px 8px; border-radius: 99px; display: inline-block; margin-bottom: 4px;
+    }
+    .stamp-item.unlocked .stamp-month { background: var(--green); }
+    .stamp-icon { font-size: 24px; margin: 4px 0; filter: grayscale(100%); opacity: 0.4; }
+    .stamp-item.unlocked .stamp-icon { filter: none; opacity: 1; }
+    .stamp-name { font-size: 10px; font-weight: 600; color: #334155; line-height: 1.25; }
+
+    /* Achievement Tiers */
+    .tier-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
+      background: #f8fafc; font-size: 12px; opacity: 0.55; border: 1px solid #e2e8f0;
+    }
+    .tier-item.achieved { opacity: 1; background: #fefce8; border-color: #facc15; font-weight: 600; }
+
+    /* Rows & Lists */
+    .stat-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+    .stat-row:last-child { border-bottom: none; }
+
+    /* Bottom Navigation */
+    .nav-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: white;
+      display: flex; border-top: 1px solid #e2e8f0;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-btn {
+      flex: 1; text-align: center; font-size: 11px; color: var(--muted);
+      cursor: pointer; border: none; background: none; padding: 2px 0;
+    }
+    .nav-btn.active { color: var(--navy); font-weight: 700; }
+    .nav-btn div { font-size: 19px; margin-bottom: 2px; }
+
+    /* Modals */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-content {
+      background: white; border-radius: 18px; width: 100%; max-width: 400px;
+      padding: 20px; max-height: 85dvh; overflow-y: auto;
+    }
+
+    /* E-Certificate Preview */
+    .cert-box {
+      border: 4px double var(--navy); border-radius: 12px; padding: 18px 14px;
+      text-align: center; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">RPE GROUP • SUSTAINABILITY IN ACTION</div>
+    <h1>ESG PASSPORT 2027</h1>
+    <p>SMALL ACTIONS, BIG IMPACT (RPE • SGM • SGF)</p>
+    <div id="mode-badge" class="mode-badge">โหมดทดลองระบบ (Standalone Demo)</div>
+  </div>
+
+  <div class="container">
+
+    <!-- หน้าเข้าสู่ระบบ / ลงทะเบียน -->
+    <div id="auth-section" class="card">
+      <div class="auth-tabs">
+        <button id="btn-tab-login" class="auth-tab active" onclick="toggleAuthTab('login')">เข้าสู่ระบบ</button>
+        <button id="btn-tab-register" class="auth-tab" onclick="toggleAuthTab('register')">ลงทะเบียนใหม่</button>
+      </div>
+
+      <!-- ฟอร์ม Login -->
+      <div id="form-login">
+        <label>รหัสพนักงาน (Employee ID)</label>
+        <input type="text" id="login-empid" placeholder="กรอกรหัสพนักงาน เช่น 67001" inputmode="numeric">
+        <label>รหัสผ่าน PIN 4 หลัก</label>
+        <input type="password" id="login-pin" maxlength="4" placeholder="••••" inputmode="numeric">
+        <button class="btn btn-navy" onclick="handleLogin()">เปิดสมุดพาสปอร์ต</button>
+        <button class="btn btn-outline" onclick="quickDemoLogin()">⚡ กดเพื่อทดลองเข้าด้วยบัญชีตัวอย่าง (67001)</button>
+      </div>
+
+      <!-- ฟอร์ม Register -->
+      <div id="form-register" style="display:none;">
+        <label>รหัสพนักงาน (Employee ID)</label>
+        <input type="text" id="reg-empid" placeholder="เช่น 67002">
+        <label>ตั้งรหัส PIN 4 หลัก (สำหรับเข้าครั้งถัดไป)</label>
+        <input type="password" id="reg-pin" maxlength="4" placeholder="ตัวเลข 4 หลัก" inputmode="numeric">
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="reg-name" placeholder="ระบุชื่อ-นามสกุล">
+        <label>บริษัทในเครือ</label>
+        <select id="reg-company">
+          <option value="RPE">RPE</option>
+          <option value="SGM">SGM</option>
+          <option value="SGF">SGF</option>
+        </select>
+        <label>แผนก (Department)</label>
+        <input type="text" id="reg-dept" placeholder="เช่น HR / Production / Engineering">
+        <button class="btn btn-primary" onclick="handleRegister()">สร้าง ESG Passport ของฉัน</button>
+      </div>
+    </div>
+
+    <!-- หน้าแอปหลักหลังล็อกอิน -->
+    <div id="main-app" style="display:none;">
+
+      <!-- TAB 1: PASSPORT -->
+      <div id="tab-passport" class="tab-section active">
+        <div class="card">
+          <div class="card-title">
+            <span>PASSPORT HOLDER</span>
+            <span id="ui-passport-no" style="color:var(--green); font-size:12px;">ESG2027-0001</span>
+          </div>
+          <div class="holder-grid">
+            <div class="avatar">👷‍♂️</div>
+            <div>
+              <div class="info-row"><span class="info-label">ชื่อ-สกุล:</span> <span class="info-val" id="ui-name">-</span></div>
+              <div class="info-row"><span class="info-label">รหัสพนักงาน:</span> <span class="info-val" id="ui-empid">-</span></div>
+              <div class="info-row company-badges">
+                <span id="comp-RPE">RPE</span><span id="comp-SGM">SGM</span><span id="comp-SGF">SGF</span>
+              </div>
+              <div class="info-row"><span class="info-label">แผนก:</span> <span class="info-val" id="ui-dept">-</span></div>
+            </div>
+          </div>
+          <div class="points-box">
+            <div class="points-header">
+              <span>Total ESG Points</span>
+              <span id="ui-points-text">0 / 1,200</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="ui-points-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>MONTHLY MISSIONS 2027</span>
+            <span style="font-size:11px; color:var(--muted); font-weight:400;">แตะเดือนเพื่อดูภารกิจ</span>
+          </div>
+          <div class="stamps-grid" id="stamps-container"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ACHIEVEMENT & IMPACT -->
+      <div id="tab-impact" class="tab-section">
+        <div class="card">
+          <div class="card-title">ESG ACHIEVEMENT (ระดับความสำเร็จ)</div>
+          <div class="tier-item" id="tier-bronze"><span>🥉 Bronze: ESG Explorer</span><span>300–599 คะแนน</span></div>
+          <div class="tier-item" id="tier-silver"><span>🥈 Silver: ESG Ambassador</span><span>600–899 คะแนน</span></div>
+          <div class="tier-item" id="tier-gold"><span>🥇 Gold: ESG Champion</span><span>900–1,199 คะแนน</span></div>
+          <div class="tier-item" id="tier-platinum"><span>💎 Platinum: Sustainability Hero</span><span>1,200 คะแนน</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">MY SUSTAINABILITY IMPACT 2027</div>
+          <div class="stat-row"><span>ภารกิจที่สำเร็จ</span><strong id="imp-missions">0 / 36 ภารกิจ</strong></div>
+          <div class="stat-row"><span>ตราประทับที่สะสมได้</span><strong id="imp-stamps">0 / 12 Stamps</strong></div>
+          <div class="stat-row"><span>ลดการปล่อยคาร์บอน (ประมาณ)</span><strong id="imp-co2">0 kgCO2e</strong></div>
+          <div class="stat-row"><span>ลดขยะพลาสติกใช้ครั้งเดียว</span><strong id="imp-plastic">0 ชิ้น</strong></div>
+          <button class="btn btn-primary" style="margin-top:12px;" onclick="openCertModal()">🏆 ดูตัวอย่าง E-Certificate</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: NEWS & ACCOUNT -->
+      <div id="tab-news" class="tab-section">
+        <div class="card">
+          <div class="card-title">📢 ข่าวสารและภารกิจประจำเดือน</div>
+          <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+            <span style="background:#dcfce7; color:#166534; font-size:10px; padding:2px 8px; border-radius:4px; font-weight:600;">ภารกิจเด่นประจำเดือน</span>
+            <h4 style="font-size:14px; margin:6px 0;">FEBRUARY 2027: LOVE EARTH, LOVE YOURSELF</h4>
+            <p style="font-size:12px; color:#475569; line-height:1.5;">ร่วมทำภารกิจรักษ์โลกครบ 3 รายการ รับตราประทับประจำเดือนและ 100 คะแนนเต็ม ส่งหลักฐานได้ผ่านปุ่มในหน้าภารกิจ</p>
+          </div>
+          <div>
+            <span style="background:#dbeafe; color:#1e40af; font-size:10px; padding:2px 8px; border-radius:4px; font-weight:600;">ประกาศจากคณะทำงาน ESG</span>
+            <h4 style="font-size:14px; margin:6px 0;">วิธีติดตั้งไอคอนแอปลงหน้าจอมือถือ</h4>
+            <p style="font-size:12px; color:#475569; line-height:1.5;">กดปุ่ม แชร์ (Share) บน Safari หรือปุ่มจุด 3 จุดบน Chrome แล้วเลือก <strong>"เพิ่มลงในหน้าจอโฮม" (Add to Home Screen)</strong> เพื่อเปิดใช้งานได้ทันทีโดยไม่ต้องเข้าผ่านลิงก์ซ้ำ</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-outline" style="color:#dc2626; border-color:#fecaca;" onclick="handleLogout()">ออกจากระบบ / เปลี่ยนรหัสพนักงาน</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal รายละเอียดภารกิจ -->
+  <div id="mission-modal" class="modal" onclick="if(event.target===this) closeModal('mission-modal')">
+    <div class="modal-content">
+      <div class="card-title">
+        <span id="m-title">FEBRUARY 2027</span>
+        <span onclick="closeModal('mission-modal')" style="cursor:pointer; color:#94a3b8; font-size:18px;">✕</span>
+      </div>
+      <p id="m-subtitle" style="font-size:13px; font-weight:600; color:var(--green); margin-bottom:10px;">LOVE EARTH</p>
+      <div id="m-list"></div>
+      <!-- เปลี่ยนลิงก์ด้านล่างเป็นลิงก์ Google Form ส่งหลักฐานของบริษัท -->
+      <a href="https://forms.google.com" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:14px;">📸 ส่งหลักฐานทำภารกิจ (อัปโหลดรูป)</a>
+    </div>
+  </div>
+
+  <!-- Modal ตัวอย่าง E-Certificate -->
+  <div id="cert-modal" class="modal" onclick="if(event.target===this) closeModal('cert-modal')">
+    <div class="modal-content">
+      <div class="cert-box">
+        <div style="font-size:11px; color:var(--navy); font-weight:700;">RPE GROUP • SUSTAINABILITY IN ACTION</div>
+        <h3 style="color:var(--green); margin:8px 0 4px;">CERTIFICATE OF ACHIEVEMENT</h3>
+        <p style="font-size:11px; color:var(--muted);">ขอมอบประกาศนียบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</p>
+        <h2 id="cert-name" style="font-size:18px; color:var(--navy); margin:10px 0;">-</h2>
+        <p style="font-size:12px; color:#334155;">บริษัท <strong id="cert-company">-</strong> • เลขที่พาสปอร์ต <strong id="cert-passport">-</strong></p>
+        <p style="font-size:12px; margin-top:8px; color:var(--green); font-weight:600;">คะแนนสะสม ESG Passport 2027: <span id="cert-points">0</span> / 1,200 คะแนน</p>
+      </div>
+      <button class="btn btn-navy" style="margin-top:12px;" onclick="closeModal('cert-modal')">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- แถบเมนูด้านล่าง -->
+  <div id="bottom-nav" class="nav-bar" style="display:none;">
+    <button class="nav-btn active" onclick="switchTab('passport', this)"><div>🛂</div>พาสปอร์ต</button>
+    <button class="nav-btn" onclick="switchTab('impact', this)"><div>🏆</div>ความสำเร็จ</button>
+    <button class="nav-btn" onclick="switchTab('news', this)"><div>📢</div>ข่าวสาร ESG</button>
+  </div>
+
+  <script>
+    // ==========================================
+    // ตั้งค่าเชื่อมต่อ Google Apps Script JSON API
+    // (เว้นว่าง "" ไว้เพื่อใช้งานโหมดทดลองได้ทันที)
+    // ==========================================
+    const API_URL = "";
+
+    const MONTHS_DATA = [
+      { m: "JAN", name: "GREEN STARTER", icon: "🌱", tasks: ["ปิดไฟพักเที่ยง 5 วัน (30 คะแนน)", "แยกขยะรีไซเคิล (30 คะแนน)", "แชร์ไอเดียประหยัดพลังงาน (40 คะแนน)"] },
+      { m: "FEB", name: "LOVE EARTH", icon: "❤️", tasks: ["ลดการใช้กระดาษพิมพ์งาน (30 คะแนน)", "ใช้แก้วน้ำส่วนตัวตลอดสัปดาห์ (30 คะแนน)", "ถ่ายภาพกิจกรรมรักษ์โลก (40 คะแนน)"] },
+      { m: "MAR", name: "WATER HERO", icon: "💧", tasks: ["ตรวจเช็กจุดน้ำรั่วในแผนก (30 คะแนน)", "ใช้น้ำอย่างประหยัด (30 คะแนน)", "ร่วมกิจกรรมอนุรักษ์น้ำ (40 คะแนน)"] },
+      { m: "APR", name: "EARTH GUARDIAN", icon: "🌍", tasks: ["ปลูกต้นไม้เพิ่มพื้นที่สีเขียว (40 คะแนน)", "ลดใช้ถุงพลาสติก (30 คะแนน)", "ร่วมแคมเปญ Earth Day (30 คะแนน)"] },
+      { m: "MAY", name: "NATURE EXPLORER", icon: "🦋", tasks: ["สำรวจความหลากหลายทางชีวภาพ (30 คะแนน)", "เดินแทนการใช้ลิฟต์ 1 ชั้น (30 คะแนน)", "แชร์ภาพธรรมชาติในโรงงาน (40 คะแนน)"] },
+      { m: "JUN", name: "PLANET PROTECTOR", icon: "🌲", tasks: ["ลดขยะอาหาร (Zero Food Waste) (40 คะแนน)", "ใช้ปิ่นโต/กล่องข้าวส่วนตัว (30 คะแนน)", "ร่วมกิจกรรมวันสิ่งแวดล้อมโลก (30 คะแนน)"] },
+      { m: "JUL", name: "PLASTIC FIGHTER", icon: "♻️", tasks: ["คัดแยกขวดพลาสติก PET (40 คะแนน)", "ปฏิเสธหลอดและช้อนพลาสติก (30 คะแนน)", "ส่งขยะพลาสติกเข้าโครงการรีไซเคิล (30 คะแนน)"] },
+      { m: "AUG", name: "SHARING HERO", icon: "🤝", tasks: ["บริจาคสิ่งของหรือหนังสือ (40 คะแนน)", "ร่วมกิจกรรมจิตอาสาชุมชน (30 คะแนน)", "แบ่งปันความรู้ให้เพื่อนร่วมงาน (30 คะแนน)"] },
+      { m: "SEP", name: "WASTE WARRIOR", icon: "🗑️", tasks: ["คัดแยกขยะอันตราย/E-Waste (40 คะแนน)", "ลดปริมาณขยะทั่วไปในแผนก (30 คะแนน)", "ทำสิ่งประดิษฐ์จากวัสดุเหลือใช้ (30 คะแนน)"] },
+      { m: "OCT", name: "HAPPY MIND", icon: "😊", tasks: ["ออกกำลังกายสะสมก้าวเดิน (30 คะแนน)", "เข้าร่วมกิจกรรมสุขภาพจิตดี (30 คะแนน)", "ส่งคำขอบคุณให้เพื่อนร่วมงาน (40 คะแนน)"] },
+      { m: "NOV", name: "ECO CREATOR", icon: "💡", tasks: ["เสนอโครงการลดต้นทุนพลังงาน (50 คะแนน)", "ลดการใช้ไฟฟ้าช่วง Peak (25 คะแนน)", "ร่วมโหวตไอเดีย ESG ดีเด่น (25 คะแนน)"] },
+      { m: "DEC", name: "INTEGRITY HERO", icon: "🛡️", tasks: ["ทำแบบทดสอบธรรมาภิบาล (40 คะแนน)", "ปฏิบัติตามกฎความปลอดภัย 100% (30 คะแนน)", "สรุปผลความสำเร็จประจำปี (30 คะแนน)"] }
+    ];
+
+    // ฐานข้อมูลจำลองในเครื่อง (สำหรับโหมด Demo)
+    const DEFAULT_DEMO_USERS = {
+      "67001": {
+        emp_id: "67001", pin: "1234", full_name: "สมชาย ใจดี (ตัวอย่าง)",
+        company: "RPE", department: "Sustainability", passport_no: "ESG2027-0001",
+        total_points: 400, stamps: [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    };
+
+    let currentUser = null;
+
+    window.onload = function() {
+      if (API_URL) {
+        document.getElementById('mode-badge').innerText = "เชื่อมต่อฐานข้อมูลออนไลน์แล้ว";
+      }
+      const savedUser = localStorage.getItem('esg_passport_user');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        renderApp(currentUser);
+        if (API_URL) refreshLiveUser(currentUser.emp_id);
+      }
+    };
+
+    function toggleAuthTab(tab) {
+      document.getElementById('btn-tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('btn-tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+    }
+
+    function quickDemoLogin() {
+      document.getElementById('login-empid').value = '67001';
+      document.getElementById('login-pin').value = '1234';
+      handleLogin();
+    }
+
+    async function handleLogin() {
+      const empId = document.getElementById('login-empid').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+      if (!empId || !pin) return alert('กรุณากรอกรหัสพนักงานและรหัส PIN');
+
+      if (!API_URL) {
+        // โหมด Demo
+        const localUsers = JSON.parse(localStorage.getItem('esg_demo_db')) || DEFAULT_DEMO_USERS;
+        const user = localUsers[empId];
+        if (!user || user.pin !== pin) return alert('ไม่พบรหัสพนักงาน หรือรหัส PIN ไม่ถูกต้อง (ทดลองใช้ 67001 / PIN 1234)');
+        saveAndRender(user);
+      } else {
+        // โหมดเชื่อมต่อ Google Sheets API
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', emp_id: empId, pin: pin })
+          });
+          const data = await res.json();
+          if (!data.success) return alert(data.message || 'เข้าสู่ระบบไม่สำเร็จ');
+          saveAndRender(data.user);
+        } catch (err) {
+          alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง');
+        }
+      }
+    }
+
+    async function handleRegister() {
+      const empId = document.getElementById('reg-empid').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+      const fullName = document.getElementById('reg-name').value.trim();
+      const company = document.getElementById('reg-company').value;
+      const department = document.getElementById('reg-dept').value.trim() || '-';
+
+      if (!empId || pin.length !== 4 || !fullName) {
+        return alert('กรุณากรอกรหัสพนักงาน, PIN 4 หลัก และชื่อ-นามสกุลให้ครบถ้วน');
+      }
+
+      if (!API_URL) {
+        const localUsers = JSON.parse(localStorage.getItem('esg_demo_db')) || DEFAULT_DEMO_USERS;
+        if (localUsers[empId]) return alert('รหัสพนักงานนี้ลงทะเบียนไว้แล้ว กรุณาเข้าสู่ระบบ');
+        const count = Object.keys(localUsers).length + 1;
+        const newUser = {
+          emp_id: empId, pin: pin, full_name: fullName, company: company,
+          department: department, passport_no: 'ESG2027-' + String(count).padStart(4, '0'),
+          total_points: 0, stamps: [0,0,0,0,0,0,0,0,0,0,0,0]
+        };
+        localUsers[empId] = newUser;
+        localStorage.setItem('esg_demo_db', JSON.stringify(localUsers));
+        saveAndRender(newUser);
+      } else {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'register', emp_id: empId, pin: pin, full_name: fullName, company: company, department: department })
+          });
+          const data = await res.json();
+          if (!data.success) return alert(data.message || 'ลงทะเบียนไม่สำเร็จ');
+          saveAndRender(data.user);
+        } catch (err) {
+          alert('เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล');
+        }
+      }
+    }
+
+    async function refreshLiveUser(empId) {
+      try {
+        const res = await fetch(`${API_URL}?action=get&emp_id=${encodeURIComponent(empId)}`);
+        const data = await res.json();
+        if (data.success && data.user) saveAndRender(data.user);
+      } catch (e) {}
+    }
+
+    function saveAndRender(user) {
+      currentUser = user;
+      localStorage.setItem('esg_passport_user', JSON.stringify(user));
+      renderApp(user);
+    }
+
+    function renderApp(user) {
+      document.getElementById('auth-section').style.display = 'none';
+      document.getElementById('main-app').style.display = 'block';
+      document.getElementById('bottom-nav').style.display = 'flex';
+
+      document.getElementById('ui-passport-no').innerText = user.passport_no;
+      document.getElementById('ui-name').innerText = user.full_name;
+      document.getElementById('ui-empid').innerText = user.emp_id;
+      document.getElementById('ui-dept').innerText = user.department;
+
+      ['RPE', 'SGM', 'SGF'].forEach(c => {
+        document.getElementById('comp-' + c).classList.toggle('active', user.company === c);
+      });
+
+      const pts = Number(user.total_points) || 0;
+      document.getElementById('ui-points-text').innerText = `${pts.toLocaleString()} / 1,200`;
+      document.getElementById('ui-points-bar').style.width = `${Math.min((pts / 1200) * 100, 100)}%`;
+
+      const container = document.getElementById('stamps-container');
+      container.innerHTML = '';
+      let unlockedCount = 0;
+
+      MONTHS_DATA.forEach((item, idx) => {
+        const isUnlocked = user.stamps[idx] == 1;
+        if (isUnlocked) unlockedCount++;
+        container.innerHTML += `
+          <div class="stamp-item ${isUnlocked ? 'unlocked' : ''}" onclick="openMission(${idx})">
+            <div class="stamp-month">${item.m}</div>
+            <div class="stamp-icon">${item.icon}</div>
+            <div class="stamp-name">${item.name}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById('tier-bronze').classList.toggle('achieved', pts >= 300);
+      document.getElementById('tier-silver').classList.toggle('achieved', pts >= 600);
+      document.getElementById('tier-gold').classList.toggle('achieved', pts >= 900);
+      document.getElementById('tier-platinum').classList.toggle('achieved', pts >= 1200);
+
+      document.getElementById('imp-missions').innerText = `${unlockedCount * 3} / 36 ภารกิจ`;
+      document.getElementById('imp-stamps').innerText = `${unlockedCount} / 12 Stamps`;
+      document.getElementById('imp-co2').innerText = `${(pts * 0.1).toFixed(1)} kgCO2e`;
+      document.getElementById('imp-plastic').innerText = `${Math.round(pts * 0.05)} ชิ้น`;
+    }
+
+    function openMission(idx) {
+      const m = MONTHS_DATA[idx];
+      document.getElementById('m-title').innerText = `${m.m} 2027`;
+      document.getElementById('m-subtitle').innerText = m.name;
+      document.getElementById('m-list').innerHTML = m.tasks.map((t, i) => `
+        <div class="stat-row"><span>Mission 0${i+1}: ${t}</span></div>
+      `).join('');
+      document.getElementById('mission-modal').style.display = 'flex';
+    }
+
+    function openCertModal() {
+      if (!currentUser) return;
+      document.getElementById('cert-name').innerText = currentUser.full_name;
+      document.getElementById('cert-company').innerText = currentUser.company;
+      document.getElementById('cert-passport').innerText = currentUser.passport_no;
+      document.getElementById('cert-points').innerText = Number(currentUser.total_points).toLocaleString();
+      document.getElementById('cert-modal').style.display = 'flex';
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('esg_passport_user');
+      location.reload();
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
